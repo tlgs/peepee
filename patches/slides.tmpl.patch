@@ -1,0 +1,86 @@
+--- a/templates/slides.tmpl
++++ b/templates/slides.tmpl
+@@ -18,43 +18,22 @@
+     </script>
+     <script src='/static/notes.js'></script>
+     {{end}}
+-
+-    <script>
+-      // Initialize Google Analytics tracking code on production site only.
+-      if (window["location"] && window["location"]["hostname"] == "talks.golang.org") {
+-        var _gaq = _gaq || [];
+-        _gaq.push(["_setAccount", "UA-11222381-6"]);
+-        _gaq.push(["b._setAccount", "UA-49880327-6"]);
+-        window.trackPageview = function() {
+-          _gaq.push(["_trackPageview", location.pathname+location.hash]);
+-          _gaq.push(["b._trackPageview", location.pathname+location.hash]);
+-        };
+-        window.trackPageview();
+-        window.trackEvent = function(category, action, opt_label, opt_value, opt_noninteraction) {
+-          _gaq.push(["_trackEvent", category, action, opt_label, opt_value, opt_noninteraction]);
+-          _gaq.push(["b._trackEvent", category, action, opt_label, opt_value, opt_noninteraction]);
+-        };
+-      }
+-    </script>
+   </head>
+ 
+   <body style='display: none'>
+-
+     <section class='slides layout-widescreen'>
+-
+       <article>
+         <h1>{{.Title}}</h1>
+         {{with .Subtitle}}<h3>{{.}}</h3>{{end}}
+         {{if not .Time.IsZero}}<h3>{{.Time.Format "2 January 2006"}}</h3>{{end}}
+         {{range .Authors}}
+-          <div class="presenter">
+-            {{range .TextElem}}{{elem $.Template .}}{{end}}
+-          </div>
++        <div class="presenter">
++          {{range .TextElem}}{{elem $.Template .}}{{end}}
++        </div>
+         {{end}}
+       </article>
+ 
+-  {{range $i, $s := .Sections}}
+-  <!-- start of slide {{$s.Number}} -->
++      {{range $i, $s := .Sections}}
+       <article {{$s.HTMLAttributes}}>
+       {{if $s.Elem}}
+         <h3>{{$s.Title}}</h3>
+@@ -64,17 +43,7 @@
+       {{end}}
+       <span class="pagenumber">{{pagenum $s 1}}</span>
+       </article>
+-  <!-- end of slide {{$s.Number}} -->
+-  {{end}}{{/* of Slide block */}}
+-
+-      <article>
+-        <h3>Thank you</h3>
+-        {{range .Authors}}
+-          <div class="presenter">
+-            {{range .Elem}}{{elem $.Template .}}{{end}}
+-          </div>
+-        {{end}}
+-      </article>
++      {{end}}{{/* of Slide block */}}
+ 
+     </section>
+ 
+@@ -88,16 +57,6 @@
+     <script src='/play.js'></script>
+     {{end}}
+ 
+-    <script>
+-      (function() {
+-        // Load Google Analytics tracking code on production site only.
+-        if (window["location"] && window["location"]["hostname"] == "talks.golang.org") {
+-          var ga = document.createElement("script"); ga.type = "text/javascript"; ga.async = true;
+-          ga.src = ("https:" == document.location.protocol ? "https://ssl" : "http://www") + ".google-analytics.com/ga.js";
+-          var s = document.getElementsByTagName("script")[0]; s.parentNode.insertBefore(ga, s);
+-        }
+-      })();
+-    </script>
+   </body>
+ </html>
+ {{end}}
