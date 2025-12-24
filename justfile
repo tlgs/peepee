@@ -1,4 +1,4 @@
-rev := 'v0.39.0'
+rev := 'v0.40.0'
 base_dir := '_base'
 
 # Fetch templates and apply patches
